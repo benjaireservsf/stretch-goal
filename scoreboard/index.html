@@ -624,11 +624,33 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     }
     fitTeamRows();
   }
+  function updatedAtStaleText() {
+    if (!RAW || (M && M.demo) || demoF != null) return "";
+    var raw = RAW.updatedAt;
+    if (raw == null || raw === "") return "";
+    var s = String(raw);
+    var t = Date.parse(s);
+    if (!isFinite(t) || Date.now() - t <= 48 * 60 * 60 * 1000) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    var mon, day;
+    if (m) { mon = +m[2]; day = +m[3]; }
+    else { var d = new Date(t); mon = d.getMonth() + 1; day = d.getDate(); }
+    if (!(mon >= 1 && mon <= 12 && day >= 1 && day <= 31)) return "";
+    return "Numbers not updated since " + MON[mon - 1] + " " + day;
+  }
   function staleText() {
-    if (!RAW || !RAW.stale || M.demo) return "";
-    if (RAW.asOfLine) return RAW.asOfLine;
-    if (RAW.asOf && String(RAW.asOf).slice(0, 4) === "2027") return "Showing numbers as of " + dateLabel(RAW.asOf).replace(",", "") + " · update failed";
-    return "Showing the kickoff screen · update failed";
+    if (!RAW || (M && M.demo) || demoF != null) return "";
+    if (RAW.stale) {
+      if (RAW.asOfLine) return RAW.asOfLine;
+      if (RAW.asOf && String(RAW.asOf).slice(0, 4) === "2027") return "Showing numbers as of " + dateLabel(RAW.asOf).replace(",", "") + " · update failed";
+      return "Showing the kickoff screen · update failed";
+    }
+    return updatedAtStaleText();
+  }
+  function showStale() {
+    var st = staleText();
+    $("stale").hidden = !st;
+    $("stale").textContent = st;
   }
   function buildAll() {
     var h = "";
@@ -639,9 +661,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     $("nav").innerHTML = ns;
     $("asof").textContent = M.started && M.asOf ? "Updated through " + dateLabel(M.asOf) : "Season opens January 2027";
     $("flag").hidden = !M.demo;
-    var st = staleText();
-    $("stale").hidden = !st;
-    $("stale").textContent = st;
+    showStale();
     fitHeroes();
     BOARDS.forEach(function (b, i) { paint(i, 1, 0, 1); });
   }
@@ -861,7 +881,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
       if (!d || !d.goals) throw 0;
       var js = JSON.stringify(d);
       lastGood = d;
-      if (!first && js === lastJson) return;
+      if (!first && js === lastJson) { showStale(); return; }
       lastJson = js;
       if (first) bootWith(d);
       else applyRaw(d, false);
@@ -874,6 +894,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
   else fetchData(true);
 
   setInterval(function () { fetchData(false); }, 5 * 60 * 1000);
+  setInterval(function () { if (demoF == null && startedRot) showStale(); }, 3 * 60 * 1000);
 
   function msUntil3am() {
     var now = new Date();
