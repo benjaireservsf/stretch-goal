@@ -1,134 +1,134 @@
 {
- "ok": true,
- "stale": false,
- "problem": "",
- "year": 2027,
- "asOf": null,
- "updated": "Dec 23, 12:25 PM CT",
- "goals": {
-  "install": 4101162,
-  "service": 826384,
-  "maintenance": 534176,
-  "plans": 281955,
-  "duct": 256323
- },
- "companyGoal": 6000000,
- "plansSoldGoal": 500,
- "plansSoldPlaceholder": false,
- "ytd": {
-  "install": 0,
-  "service": 0,
-  "maintenance": 0,
-  "plans": 0,
-  "duct": 0,
-  "plansSold": 0
- },
- "history": [],
- "holidays": [
-  "2027-11-25",
-  "2027-12-25"
- ],
- "state": "kickoff",
- "people": {
-  "serviceTechs": [
-   {
-    "name": "Austin Husby",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Matthew Jennings",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Quinten Cohenour",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Ian Black",
-    "revenue": 0,
-    "memberships": 0
-   }
+  "ok": true,
+  "stale": false,
+  "problem": "",
+  "year": 2027,
+  "asOf": null,
+  "updated": "Dec 24, 12:55 AM CT",
+  "goals": {
+    "install": 4101162,
+    "service": 826384,
+    "maintenance": 534176,
+    "plans": 281955,
+    "duct": 256323
+  },
+  "companyGoal": 6000000,
+  "plansSoldGoal": 500,
+  "plansSoldPlaceholder": false,
+  "ytd": {
+    "install": 0,
+    "service": 0,
+    "maintenance": 0,
+    "plans": 0,
+    "duct": 0,
+    "plansSold": 0
+  },
+  "history": [],
+  "holidays": [
+    "2027-11-25",
+    "2027-12-25"
   ],
-  "installers": [
-   {
-    "name": "Lucas Schroeder",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Isaac Hernandez",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Jaden Wittler",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Michael Saleny",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Carson Johnsen",
-    "revenue": 0,
-    "memberships": 0
-   }
-  ],
-  "csrs": [
-   {
-    "name": "Jordan Bixenman",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Jaiden Scheiner",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Shannon Messler",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Catherine Wohlwend",
-    "revenue": 0,
-    "memberships": 0
-   }
-  ],
-  "comfortAdvisors": [
-   {
-    "name": "Ian Strum",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Brayden Niichel",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Tyler Matthew",
-    "revenue": 0,
-    "memberships": 0
-   },
-   {
-    "name": "Barry Reuwsaat",
-    "revenue": 0,
-    "memberships": 0
-   }
-  ],
-  "ductCleaning": [
-   {
-    "name": "Shanda Fowlds",
-    "revenue": 0,
-    "memberships": 0
-   }
-  ]
- }
+  "state": "kickoff",
+  "people": {
+    "serviceTechs": [
+      {
+        "name": "Austin Husby",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Matthew Jennings",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Quinten Cohenour",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Ian Black",
+        "revenue": 0,
+        "memberships": 0
+      }
+    ],
+    "installers": [
+      {
+        "name": "Lucas Schroeder",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Isaac Hernandez",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Jaden Wittler",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Michael Saleny",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Carson Johnsen",
+        "revenue": 0,
+        "memberships": 0
+      }
+    ],
+    "csrs": [
+      {
+        "name": "Jordan Bixenman",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Jaiden Scheiner",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Shannon Messler",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Catherine Wohlwend",
+        "revenue": 0,
+        "memberships": 0
+      }
+    ],
+    "comfortAdvisors": [
+      {
+        "name": "Ian Strum",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Brayden Niichel",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Tyler Matthew",
+        "revenue": 0,
+        "memberships": 0
+      },
+      {
+        "name": "Barry Reuwsaat",
+        "revenue": 0,
+        "memberships": 0
+      }
+    ],
+    "ductCleaning": [
+      {
+        "name": "Shanda Fowlds",
+        "revenue": 0,
+        "memberships": 0
+      }
+    ]
+  }
 }
