@@ -328,6 +328,9 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
   function iaqNum(v) { return typeof v === "number" && isFinite(v) && v >= 0; }
   function iaqOf(d) {
     var q = d && d.iaq;
+    if (!q && d && d.state === "kickoff") {
+      return { year: 2027, goal: 70, prize: "TBA", asOf: null, rows: [], leader: null, leaderPts: 0, teamYtd: 0, teamMonth: 0, reached: 0 };
+    }
     if (!q || typeof q !== "object" || !(typeof q.year === "number" && q.year >= 2027) || !Array.isArray(q.people)) return null;
     var rows = q.people.filter(function (r) { return r && typeof r.name === "string" && iaqNum(r.month) && iaqNum(r.ytd); }).map(function (r) {
       return { name: r.name, month: r.month, ytd: r.ytd, other: r.other === true || r.name === "Other" };
