@@ -97,8 +97,11 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
 
 /* ---------- track & slides ---------- */
 .clip { position: absolute; inset: 0; overflow: hidden; }
-.track { position: absolute; left: 0; top: 0; width: 13440px; height: 1080px; will-change: transform; }
-.slide { position: absolute; top: 0; width: 1920px; height: 1080px; }
+.track { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.slide { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .6s; }
+.slide.on { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; transition: opacity .6s cubic-bezier(.4, 0, .2, 1), visibility 0s; }
+.slide.prev { opacity: 0; visibility: visible; z-index: 1; transition: opacity .6s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .6s; }
+.slide.notrans { transition: none !important; }
 .orb { position: absolute; border-radius: 50%; background: var(--a); filter: blur(110px); opacity: .22; pointer-events: none; }
 .ghost { position: absolute; right: 40px; top: 90px; font: 800 760px/1 var(--disp); letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .05); pointer-events: none; user-select: none; }
 
@@ -348,7 +351,6 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
   function syncBoards(q) {
     BOARDS = BASE_BOARDS.slice();
     if (q) BOARDS.push(IAQ_BOARD);
-    track.style.width = (BOARDS.length * 1920) + "px";
     $("nav").style.gridTemplateColumns = "repeat(" + BOARDS.length + ", 1fr)";
     pinnedIdx = -1;
     if (PINNED === "team") pinnedIdx = 1;
@@ -364,7 +366,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
   function iaqHTML(b, idx) {
     var q = M.iaq, h = "";
     var pace = iaqPace(), expected = q.goal * pace;
-    h += '<div class="slide" id="s-' + b.key + '" style="left:' + (idx * 1920) + "px;--a:" + b.a + ";--a2:" + b.a2 + ";--glow:" + b.a + '55">';
+    h += '<div class="slide" id="s-' + b.key + '" style="--a:' + b.a + ';--a2:' + b.a2 + ';--glow:' + b.a + '55">';
     h += '<div class="orb" style="width:760px;height:760px;left:-160px;top:-200px"></div><div class="orb" style="width:620px;height:620px;right:-120px;bottom:-240px;opacity:.15"></div>';
     h += '<div class="ghost">0' + (idx + 1) + '</div><div class="iaq27"><div class="iaq-head">';
     h += '<div class="eyebrow"><div class="ei">' + icon("iaq") + '</div>DYNAMIC IAQ CONTEST <span>&middot; ' + q.year + ' &middot; goal ' + iaqPts(q.goal) + ' points for the year' + (q.asOf && q.asOf.slice(0, 4) === "2027" ? " &middot; through " + dateLabel(q.asOf) : "") + '</span></div>';
@@ -664,7 +666,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     return h + "</div>";
   }
   function teamHTML(b, idx) {
-    var h = '<div class="slide" id="s-' + b.key + '" style="left:' + (idx * 1920) + "px;--a:" + b.a + ";--a2:" + b.a2 + ";--glow:" + b.a + '55">';
+    var h = '<div class="slide" id="s-' + b.key + '" style="--a:' + b.a + ';--a2:' + b.a2 + ';--glow:' + b.a + '55">';
     h += '<div class="orb" style="width:760px;height:760px;left:-160px;top:-200px"></div><div class="orb" style="width:620px;height:620px;right:-120px;bottom:-240px;opacity:.15"></div>';
     h += '<div class="ghost">0' + (idx + 1) + "</div><div class=\"team27\"><div class=\"team-head\">";
     h += '<div class="eyebrow"><div class="ei">' + icon("team") + "</div>TEAM <span>&middot; 2027 revenue and memberships sold" + (M.started && M.asOf ? " &middot; through " + dateLabel(M.asOf) : "") + "</span></div>";
@@ -695,7 +697,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     if (!reached && c.started) dailyN = '<div class="n ' + (c.daily > c.planDaily * 1.005 ? "warm" : "good") + '">' + (c.daily > c.planDaily * 1.005 ? "above the " : "at or under the ") + (U ? wkPlan.toFixed(1) : usd(c.planDaily)) + " plan average</div>";
     else dailyN = '<div class="n">plan average ' + (U ? wkPlan.toFixed(1) + " a week" : usd(c.planDaily) + " a day") + "</div>";
     var dailyV = reached ? '<div class="v">Done</div>' : '<div class="v">' + (U ? wk.toFixed(1) + "<small>a week</small>" : usd(c.daily) + "<small>a day</small>") + "</div>";
-    h += '<div class="slide" id="s-' + b.key + '" style="left:' + (idx * 1920) + "px;--a:" + b.a + ";--a2:" + b.a2 + ";--glow:" + b.a + '55">';
+    h += '<div class="slide" id="s-' + b.key + '" style="--a:' + b.a + ';--a2:' + b.a2 + ';--glow:' + b.a + '55">';
     h += '<div class="orb" style="width:760px;height:760px;left:-160px;top:-200px"></div><div class="orb" style="width:620px;height:620px;right:-120px;bottom:-240px;opacity:.15"></div>';
     h += '<div class="ghost">0' + (idx + 1) + "</div>";
     h += '<div class="ringwrap">' + ringHTML(b, c) + '<div class="ringc"><div class="ico">' + icon(b.icon) + '</div><div class="pct"><span data-pct>0</span><small>%</small></div><div class="lab">of the <b>' + C(c.target) + (U ? " plan" : "") + "</b> goal</div></div></div>";
@@ -833,22 +835,40 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
   }
   function save() { lsSet("gb27", JSON.stringify({ i: cur, t: holdStart })); }
   function goTo(i, dur, instant) {
+    var prev = cur;
     cur = i;
-    var x = "translateX(" + (-i * 1920) + "px)";
     var gx = "translateX(" + (-i * 140) + "px)";
+    var slides = track.children, j;
     if (instant) {
-      track.style.transition = "none"; track.style.transform = x;
+      for (j = 0; j < slides.length; j++) slides[j].classList.add("notrans");
+    }
+    for (j = 0; j < slides.length; j++) {
+      slides[j].classList.remove("on");
+      slides[j].classList.remove("prev");
+    }
+    if (slides[i]) slides[i].classList.add("on");
+    if (!instant && prev !== i && slides[prev]) slides[prev].classList.add("prev");
+    if (instant) {
+      void track.offsetWidth;
       $("grid").style.transition = "none"; $("grid").style.transform = gx;
-      holdStart = Date.now(); save(); return;
+      holdStart = Date.now(); save();
+      requestAnimationFrame(function () {
+        var kids = track.children;
+        for (var k = 0; k < kids.length; k++) kids[k].classList.remove("notrans");
+      });
+      return;
     }
     moving = true;
     var tr = "transform " + dur + "ms cubic-bezier(.66,0,.18,1)";
-    track.style.transition = tr; track.style.transform = x;
     $("grid").style.transition = tr; $("grid").style.transform = gx;
     paint(i, 0, 0, 0);
     setTimeout(function () { animate(i, 0, 2200); }, Math.round(dur * 0.45));
     clearTimeout(moveTimer);
-    moveTimer = setTimeout(function () { moving = false; holdStart = Date.now(); save(); }, dur);
+    moveTimer = setTimeout(function () {
+      var kids = track.children;
+      for (var k = 0; k < kids.length; k++) kids[k].classList.remove("prev");
+      moving = false; holdStart = Date.now(); save();
+    }, dur);
   }
   function next() {
     var n = (cur + 1) % BOARDS.length;
@@ -951,8 +971,18 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     else { prevSig = sigOf(); if (!M.demo && M.started) lsSet("vals27", JSON.stringify({ sig: prevSig, ytd: M.ytd })); }
     if (startedRot) {
       var keep = cur;
-      track.style.transition = "none";
-      track.style.transform = "translateX(" + (-keep * 1920) + "px)";
+      var kids = track.children, n;
+      for (n = 0; n < kids.length; n++) {
+        kids[n].classList.add("notrans");
+        kids[n].classList.remove("on");
+        kids[n].classList.remove("prev");
+      }
+      if (kids[keep]) kids[keep].classList.add("on");
+      void track.offsetWidth;
+      requestAnimationFrame(function () {
+        var nowKids = track.children;
+        for (var m = 0; m < nowKids.length; m++) nowKids[m].classList.remove("notrans");
+      });
       $("grid").style.transition = "none";
       $("grid").style.transform = "translateX(" + (-keep * 140) + "px)";
       if (!changed) paint(keep, 1, 0, 1);
