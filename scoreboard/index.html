@@ -83,7 +83,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
 .hdr-r { text-align: right; font: 600 22px/1.15 var(--disp); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .hdr-r b { display: block; font-size: 27px; letter-spacing: .24em; color: #fff; font-weight: 700; }
 .nav { position: absolute; left: 72px; right: 72px; bottom: 30px; height: 44px; z-index: 6; display: grid; grid-template-columns: repeat(7, 1fr); gap: 24px; }
-.ni { position: relative; display: flex; align-items: center; gap: 12px; color: var(--muted2); font: 600 21px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: color .5s; }
+.ni { position: relative; display: flex; align-items: center; gap: 12px; color: var(--muted2); font: 600 18px/1 var(--disp); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: color .5s; }
 .ni.on { color: #fff; }
 .ni svg { width: 26px; height: 26px; color: var(--c); opacity: .55; transition: opacity .5s; }
 .ni.on svg { opacity: 1; }
@@ -321,7 +321,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     { key: "ductCleaning", label: "Duct Cleaning", a: "#ffc84a", a2: "#ffe59c" }
   ];
   var BASE_BOARDS = BOARDS.slice();
-  var IAQ_BOARD = { key: "iaq", nav: "IAQ Points", name: "IAQ Points", a: "#62e6a0", a2: "#b6f5d3", icon: "iaq" };
+  var IAQ_BOARD = { key: "iaq", nav: "Dynamic IAQ Contest", name: "Dynamic IAQ Contest", a: "#62e6a0", a2: "#b6f5d3", icon: "iaq" };
   var DEMO_IAQ = { year: 2027, goal: 70, prize: "TBA", asOf: null, leader: "Advisor A",
     people: [{ name: "Advisor A", month: 6, ytd: 74 }, { name: "Tech A", month: 4, ytd: 52 }, { name: "Advisor B", month: 3, ytd: 41 }, { name: "Tech B", month: 2, ytd: 27 }, { name: "Advisor C", month: 0, ytd: 12 }, { name: "Tech C", month: 1, ytd: 6 }, { name: "Other", other: true, month: 0, ytd: 9 }],
     teamYtd: 221, teamMonth: 16 };
@@ -367,7 +367,7 @@ body { font-family: var(--body); color: var(--text); -webkit-font-smoothing: ant
     h += '<div class="slide" id="s-' + b.key + '" style="left:' + (idx * 1920) + "px;--a:" + b.a + ";--a2:" + b.a2 + ";--glow:" + b.a + '55">';
     h += '<div class="orb" style="width:760px;height:760px;left:-160px;top:-200px"></div><div class="orb" style="width:620px;height:620px;right:-120px;bottom:-240px;opacity:.15"></div>';
     h += '<div class="ghost">0' + (idx + 1) + '</div><div class="iaq27"><div class="iaq-head">';
-    h += '<div class="eyebrow"><div class="ei">' + icon("iaq") + '</div>IAQ POINTS <span>&middot; ' + q.year + ' contest &middot; goal ' + iaqPts(q.goal) + ' points for the year' + (q.asOf && q.asOf.slice(0, 4) === "2027" ? " &middot; through " + dateLabel(q.asOf) : "") + '</span></div>';
+    h += '<div class="eyebrow"><div class="ei">' + icon("iaq") + '</div>DYNAMIC IAQ CONTEST <span>&middot; ' + q.year + ' &middot; goal ' + iaqPts(q.goal) + ' points for the year' + (q.asOf && q.asOf.slice(0, 4) === "2027" ? " &middot; through " + dateLabel(q.asOf) : "") + '</span></div>';
     h += '<div class="iaq-prize">Prize: ' + esc(q.prize) + '</div></div>';
     h += '<div class="iaq-top">';
     h += '<div class="card glass"><div class="k">Leader</div><div class="v lead-name">' + (q.leader ? "&#9733; " + esc(q.leader) : "&mdash;") + (q.leader ? "<small>" + iaqPts(q.leaderPts) + " pts</small>" : "") + '</div></div>';
